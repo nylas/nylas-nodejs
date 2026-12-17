@@ -187,7 +187,15 @@ export class Auth extends Resource {
     );
     url.searchParams.set('response_type', 'code');
     if (config.provider) {
-      url.searchParams.set('provider', config.provider);
+      url.searchParams.set(
+        'provider',
+        Array.isArray(config.provider)
+          ? config.provider.join(',')
+          : config.provider
+      );
+    }
+    if (config.lockProvider !== undefined) {
+      url.searchParams.set('lock_provider', config.lockProvider.toString());
     }
     if (config.loginHint) {
       url.searchParams.set('login_hint', config.loginHint);
