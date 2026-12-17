@@ -284,6 +284,63 @@ describe('Auth', () => {
         expect(url).not.toContain('options=');
       });
 
+      it('should join a provider array into a comma-separated list', () => {
+        const url = auth.urlForOAuth2({
+          clientId: 'clientId',
+          redirectUri: 'https://redirect.uri/path',
+          provider: ['google', 'microsoft'],
+        });
+
+        expect(url).toBe(
+          'https://test.api.nylas.com/v3/connect/auth?client_id=clientId&redirect_uri=https%3A%2F%2Fredirect.uri%2Fpath&access_type=online&response_type=code&provider=google%2Cmicrosoft'
+        );
+      });
+
+      it('should add lock_provider=true when lockProvider is true', () => {
+        const url = auth.urlForOAuth2({
+          clientId: 'clientId',
+          redirectUri: 'https://redirect.uri/path',
+          provider: ['google', 'icloud'],
+          lockProvider: true,
+        });
+
+        expect(url).toBe(
+          'https://test.api.nylas.com/v3/connect/auth?client_id=clientId&redirect_uri=https%3A%2F%2Fredirect.uri%2Fpath&access_type=online&response_type=code&provider=google%2Cicloud&lock_provider=true'
+        );
+      });
+
+      it('should add lock_provider=false when lockProvider is false', () => {
+        const url = auth.urlForOAuth2({
+          clientId: 'clientId',
+          redirectUri: 'https://redirect.uri/path',
+          provider: 'icloud',
+          lockProvider: false,
+        });
+
+        expect(url).toContain('provider=icloud&lock_provider=false');
+      });
+
+      it('should not add lock_provider when lockProvider is not set', () => {
+        const url = auth.urlForOAuth2({
+          clientId: 'clientId',
+          redirectUri: 'https://redirect.uri/path',
+          provider: 'icloud',
+        });
+
+        expect(url).not.toContain('lock_provider');
+      });
+
+      it('should add lock_provider to the PKCE URL', () => {
+        const { url } = auth.urlForOAuth2PKCE({
+          clientId: 'clientId',
+          redirectUri: 'https://redirect.uri/path',
+          provider: ['google', 'microsoft'],
+          lockProvider: true,
+        });
+
+        expect(url).toContain('provider=google%2Cmicrosoft&lock_provider=true');
+      });
+
       it('should add credential_id when credentialId is provided', () => {
         const url = auth.urlForOAuth2({
           clientId: 'clientId',
