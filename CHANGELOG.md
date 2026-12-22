@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 Planned version: **8.5.1**.
 
 ### Added
+- `lockProvider` on `URLForAuthenticationConfig`, sent as `lock_provider`, to limit the Hosted Authentication page to the providers in `provider`. `provider` now also accepts an array, sent as a comma-separated list (NYL-1980).
 - `certificateExpiresAt` and `thumbprint` on `Credential`, plus `CredentialType.CONNECTORCERTIFICATE` and `CredentialType.ADMINCONSENTCERTIFICATE`, for Dashboard-generated certificate credentials (NYL-515).
 
 ### Fixed

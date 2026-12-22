@@ -31,8 +31,14 @@ export interface URLForAuthenticationConfig {
   /**
    * The integration provider type that you already had set up with Nylas for this application.
    * If not set, the user is directed to the Hosted Login screen and prompted to select a provider.
+   * Pass an array to offer only those providers, in that order, on the Hosted Login screen.
    */
-  provider?: Provider;
+  provider?: Provider | Provider[];
+  /**
+   * If set to true, the Hosted Login screen offers only the providers in `provider`,
+   * and nothing on the page leads to another provider. Requires `provider` to be set.
+   */
+  lockProvider?: boolean;
   /**
    * If the exchange token should return a refresh token too. Not suitable for client side or JavaScript apps.
    */
